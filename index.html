@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fraud Detection System</title>
+    <style>
+        body{
+            font-family: Arial;
+            background: linear-gradient(135deg,#ff7e5f,#feb47b);
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+        .container{
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            width:420px;
+            text-align:center;
+            box-shadow:0 5px 20px rgba(0,0,0,0.3);
+        }
+        button{
+            padding:10px 20px;
+            background:#ff7e5f;
+            color:white;
+            border:none;
+            cursor:pointer;
+            margin-top:15px;
+        }
+        #result{
+            margin-top:15px;
+            font-weight:bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Credit Card Fraud Detection</h2>
+    <p>Click to test a sample transaction</p>
+
+    <button onclick="checkFraud()">Check Transaction</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function checkFraud(){
+    // Dummy sample of 30 values (same size as dataset features)
+    let sampleData = new Array(30).fill(0);
+
+    fetch("/predict", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({data: sampleData})
+    })
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById("result").innerHTML = data.result;
+    });
+}
+</script>
+
+</body>
+</html>
